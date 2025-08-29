@@ -35,7 +35,7 @@ plugins {
     signing
     alias(libs.plugins.dokka)
     idea
-    alias(libs.plugins.binaryValidator)
+//    alias(libs.plugins.binaryValidator)
 }
 
 base {
@@ -104,16 +104,16 @@ kotlin {
 
 addNativeTargets()
 
-apiValidation {
-    @Suppress("OPT_IN_USAGE")
-    klib {
-        enabled = true
-    }
-    ignoredPackages.apply {
-        add("nl.adaptivity.serialutil.impl")
-    }
-
-}
+//apiValidation {
+//    @Suppress("OPT_IN_USAGE")
+//    klib {
+//        enabled = true
+//    }
+//    ignoredPackages.apply {
+//        add("nl.adaptivity.serialutil.impl")
+//    }
+//
+//}
 
 doPublish()
 

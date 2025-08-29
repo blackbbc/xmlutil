@@ -124,6 +124,9 @@ private val defaultXmlUtilHierarchyTemplate  = KotlinHierarchyTemplate {
                     withAndroidNative()
                 }
 
+                group("ohos") {
+                    withOhosArm64()
+                }
             }
         }
     }
@@ -236,6 +239,8 @@ fun Project.addNativeTargets(includeWasm: Boolean = true, includeWasi: Boolean =
                         androidNativeX86()
                         androidNativeX64()
                     }
+
+                    ohosArm64()
                 }
             }
 

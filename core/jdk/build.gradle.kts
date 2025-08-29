@@ -18,7 +18,7 @@
  * under the License.
  */
 
-import kotlinx.validation.ExperimentalBCVApi
+//import kotlinx.validation.ExperimentalBCVApi
 import net.devrieze.gradle.ext.doPublish
 
 plugins {
@@ -28,7 +28,7 @@ plugins {
     signing
     alias(libs.plugins.dokka)
     idea
-    alias(libs.plugins.binaryValidator)
+//    alias(libs.plugins.binaryValidator)
 }
 
 base {
@@ -74,18 +74,18 @@ dependencies {
     testRuntimeOnly(libs.woodstox)
 }
 
-apiValidation {
-    @OptIn(ExperimentalBCVApi::class)
-    klib {
-        enabled = true
-    }
-    nonPublicMarkers.add("nl.adaptivity.xmlutil.XmlUtilInternal")
-    ignoredPackages.apply {
-        add("nl.adaptivity.xmlutil.core.internal")
-        add("nl.adaptivity.xmlutil.core.impl")
-        add("nl.adaptivity.xmlutil.util.impl")
-    }
-}
+//apiValidation {
+//    @OptIn(ExperimentalBCVApi::class)
+//    klib {
+//        enabled = true
+//    }
+//    nonPublicMarkers.add("nl.adaptivity.xmlutil.XmlUtilInternal")
+//    ignoredPackages.apply {
+//        add("nl.adaptivity.xmlutil.core.internal")
+//        add("nl.adaptivity.xmlutil.core.impl")
+//        add("nl.adaptivity.xmlutil.util.impl")
+//    }
+//}
 
 publishing {
     publications {

@@ -61,6 +61,8 @@ class ProjectPlugin: Plugin<Project> {
         project.repositories {
             mavenCentral()
             mavenLocal()
+            maven("https://mirrors.tencent.com/nexus/repository/maven-tencent")
+            maven("https://mirrors.tencent.com/nexus/repository/maven-public")
         }
 
         val e = project.extensions.create<ProjectConfigurationExtension>("config").apply {

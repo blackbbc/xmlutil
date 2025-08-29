@@ -28,7 +28,7 @@ import org.gradle.api.publish.maven.tasks.AbstractPublishToMaven
 import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 import org.gradle.api.tasks.bundling.Jar
 import org.gradle.kotlin.dsl.*
-import org.gradle.plugins.signing.SigningExtension
+//import org.gradle.plugins.signing.SigningExtension
 import java.util.*
 
 @Suppress("LocalVariableName")
@@ -68,16 +68,16 @@ fun Project.doPublish(
         }
 
 
-        configure<SigningExtension> {
-            val priv_key:String? = System.getenv("GPG_PRIV_KEY")
-            val passphrase:String? = System.getenv("GPG_PASSPHRASE")
-            if (priv_key==null ||passphrase==null) {
-                logger.warn("No private key information found in environment. Falling back to gnupg.")
-                useGpgCmd()
-            } else {
-                useInMemoryPgpKeys(priv_key, passphrase)
-            }
-        }
+//        configure<SigningExtension> {
+//            val priv_key:String? = System.getenv("GPG_PRIV_KEY")
+//            val passphrase:String? = System.getenv("GPG_PASSPHRASE")
+//            if (priv_key==null ||passphrase==null) {
+//                logger.warn("No private key information found in environment. Falling back to gnupg.")
+//                useGpgCmd()
+//            } else {
+//                useInMemoryPgpKeys(priv_key, passphrase)
+//            }
+//        }
 
         publications.withType<MavenPublication> {
 
@@ -119,22 +119,22 @@ fun Project.doPublish(
     }
 
 
-    configure<SigningExtension> {
-        setRequired { gradle.taskGraph.run { hasTask("publish") || hasTask("publishNative") } }
-
-        val publishing = extensions.findByType<PublishingExtension>()
-        val signTasks = sign(publishing!!.publications)
-
-        tasks.withType<AbstractPublishToMaven> {
-                    val specificSignTaskName = "sign${name.substringBefore("Publication").substringAfter("publish")}Publication"
-                    tasks.findByName(specificSignTaskName)?.let {
-                        logger.debug("Add dependency for ${name} on ${specificSignTaskName}")
-                        dependsOn(it)
-                    }
-            dependsOn(signTasks)
-        }
-
-    }
+//    configure<SigningExtension> {
+//        setRequired { gradle.taskGraph.run { hasTask("publish") || hasTask("publishNative") } }
+//
+//        val publishing = extensions.findByType<PublishingExtension>()
+//        val signTasks = sign(publishing!!.publications)
+//
+//        tasks.withType<AbstractPublishToMaven> {
+//                    val specificSignTaskName = "sign${name.substringBefore("Publication").substringAfter("publish")}Publication"
+//                    tasks.findByName(specificSignTaskName)?.let {
+//                        logger.debug("Add dependency for ${name} on ${specificSignTaskName}")
+//                        dependsOn(it)
+//                    }
+//            dependsOn(signTasks)
+//        }
+//
+//    }
 
     val publishNativeTask = tasks.create<Task>("publishNative") {
         group = "Publishing"

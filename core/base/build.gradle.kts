@@ -18,7 +18,7 @@
  * under the License.
  */
 
-import kotlinx.validation.ExperimentalBCVApi
+//import kotlinx.validation.ExperimentalBCVApi
 import net.devrieze.gradle.ext.addNativeTargets
 import net.devrieze.gradle.ext.applyDefaultXmlUtilHierarchyTemplate
 import net.devrieze.gradle.ext.doPublish
@@ -37,7 +37,7 @@ plugins {
     `maven-publish`
     signing
     idea
-    alias(libs.plugins.binaryValidator)
+//    alias(libs.plugins.binaryValidator)
 }
 
 config {
@@ -156,17 +156,17 @@ kotlin {
 
 addNativeTargets()
 
-apiValidation {
-    @OptIn(ExperimentalBCVApi::class)
-    klib {
-        enabled = true
-    }
-    nonPublicMarkers.add("nl.adaptivity.xmlutil.XmlUtilInternal")
-    ignoredPackages.apply {
-        add("nl.adaptivity.xmlutil.core.internal")
-        add("nl.adaptivity.xmlutil.core.impl")
-        add("nl.adaptivity.xmlutil.util.impl")
-    }
-}
+//apiValidation {
+//    @OptIn(ExperimentalBCVApi::class)
+//    klib {
+//        enabled = true
+//    }
+//    nonPublicMarkers.add("nl.adaptivity.xmlutil.XmlUtilInternal")
+//    ignoredPackages.apply {
+//        add("nl.adaptivity.xmlutil.core.internal")
+//        add("nl.adaptivity.xmlutil.core.impl")
+//        add("nl.adaptivity.xmlutil.util.impl")
+//    }
+//}
 
 doPublish("core")

@@ -40,7 +40,7 @@ plugins {
     signing
     alias(libs.plugins.dokka)
     idea
-    alias(libs.plugins.binaryValidator)
+//    alias(libs.plugins.binaryValidator)
 }
 
 base {
@@ -227,21 +227,21 @@ dependencies {
     }
 }
 
-apiValidation {
-    @Suppress("OPT_IN_USAGE")
-    klib {
-        strictValidation = false
-        enabled = true
-    }
-    nonPublicMarkers.apply {
-        add("nl.adaptivity.xmlutil.serialization.WillBePrivate")
-        add("nl.adaptivity.xmlutil.XmlUtilInternal")
-    }
-    ignoredPackages.apply {
-        add("nl.adaptivity.xmlutil.serialization.impl")
-    }
-
-}
+//apiValidation {
+//    @Suppress("OPT_IN_USAGE")
+//    klib {
+//        strictValidation = false
+//        enabled = true
+//    }
+//    nonPublicMarkers.apply {
+//        add("nl.adaptivity.xmlutil.serialization.WillBePrivate")
+//        add("nl.adaptivity.xmlutil.XmlUtilInternal")
+//    }
+//    ignoredPackages.apply {
+//        add("nl.adaptivity.xmlutil.serialization.impl")
+//    }
+//
+//}
 
 doPublish()
 

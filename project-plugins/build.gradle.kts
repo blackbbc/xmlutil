@@ -53,4 +53,6 @@ dependencies {
 repositories {
     mavenCentral()
     mavenLocal()
+    maven("https://mirrors.tencent.com/nexus/repository/maven-tencent")
+    maven("https://mirrors.tencent.com/nexus/repository/maven-public")
 }

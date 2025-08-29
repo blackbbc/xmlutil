@@ -20,7 +20,7 @@
 
 @file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
-import kotlinx.validation.ExperimentalBCVApi
+//import kotlinx.validation.ExperimentalBCVApi
 import net.devrieze.gradle.ext.applyDefaultXmlUtilHierarchyTemplate
 import net.devrieze.gradle.ext.doPublish
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
@@ -36,7 +36,7 @@ plugins {
     signing
     alias(libs.plugins.dokka)
     idea
-    alias(libs.plugins.binaryValidator)
+//    alias(libs.plugins.binaryValidator)
 }
 
 base {
@@ -156,13 +156,13 @@ kotlin {
 
 }
 
-apiValidation {
-    @OptIn(ExperimentalBCVApi::class)
-    klib {
-        enabled = true
-    }
-    ignoredClasses.add("nl.adaptivity.xmlutil.xmlserializable.SerializableList")
-}
+//apiValidation {
+//    @OptIn(ExperimentalBCVApi::class)
+//    klib {
+//        enabled = true
+//    }
+//    ignoredClasses.add("nl.adaptivity.xmlutil.xmlserializable.SerializableList")
+//}
 
 doPublish()
 

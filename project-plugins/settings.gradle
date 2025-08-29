@@ -27,6 +27,8 @@ pluginManagement {
         mavenLocal()
         gradlePluginPortal()
         mavenCentral()
+        maven { url "https://mirrors.tencent.com/nexus/repository/maven-tencent"}
+        maven { url "https://mirrors.tencent.com/nexus/repository/maven-public"}
     }
 }
 
@@ -44,5 +46,7 @@ dependencyResolutionManagement {
         mavenLocal()
         mavenCentral()
         google()
+        maven { url "https://mirrors.tencent.com/nexus/repository/maven-tencent"}
+        maven { url "https://mirrors.tencent.com/nexus/repository/maven-public"}
     }
 }
